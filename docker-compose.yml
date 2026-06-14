@@ -139,6 +139,11 @@ services:
       - NTFY_BASE_URL=${NTFY_BASE_URL:-http://localhost:8091}
     restart: unless-stopped
 
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token "eyJhIjoiMWQyYjAzZjBhYTc2ZDQxNjhkOTQyM2JlODdlNDE1NjQiLCJ0IjoiNTY4NmUyNmQtZjYxNi00ZDZkLTgyMDYtZjgwOGRmMzBjZmI0IiwicyI6IlpUTm1ZbU0yTnpZdE1qZGxPQzAwWVRFMkxXSXdNRE10T0dNM1kyTXhObVkyWXpCaiJ9"
+
 volumes:
   searxng-data:
   chromadb-data:
